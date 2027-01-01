@@ -1,0 +1,307 @@
+/* List of games */
+.arcade > p {
+  margin: 0 0 1.25rem;
+}
+
+.arcade-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.arcade-game {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 0.5rem solid;
+  border-radius: 0.75rem;
+  background: var(--cream-deep);
+}
+
+.arcade-game h3,
+.arcade-game p {
+  margin: 0;
+}
+
+.arcade-best {
+  margin-top: auto !important;
+  color: var(--ink-soft);
+}
+
+.ticket-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ticket {
+  width: 2.5rem;
+  height: 1.4rem;
+  border: 2px dashed #b3a78f;
+  border-radius: 0.3rem;
+}
+
+.ticket[data-won] {
+  border-color: var(--ink);
+  background: var(--yellow);
+}
+
+/* The passport stamp gives way to the game */
+.panel-body:has(.game) .new-stamp {
+  display: none;
+}
+
+.game {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.game-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.game-bar .button {
+  flex: none;
+  background: var(--teal-pale);
+}
+
+.game-numbers {
+  display: flex;
+  gap: clamp(1rem, 5vw, 2.25rem);
+  margin: 0;
+}
+
+.game-numbers dt {
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.game-numbers dd {
+  min-width: 2.5ch;
+  margin: 0;
+  font-family: 'Fredoka Variable', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.game-numbers dd[data-low] {
+  color: var(--cherry);
+}
+
+/* The game and its cards share one grid cell, so a tall card can make room for itself. */
+.game-stage {
+  display: grid;
+  justify-items: center;
+}
+
+.game-play,
+.game-cover {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.game-play {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.game-canvas {
+  display: block;
+  width: min(100%, max(20rem, (100dvh - 15.5rem) * 16 / 9));
+  border-radius: 0.75rem;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.game-cover {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background: rgb(43 35 64 / 0.45);
+}
+
+.game-card {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+  width: min(30rem, 100%);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0.75rem;
+  background: var(--cream);
+}
+
+.game-card > * {
+  margin: 0;
+}
+
+.game-card h3 {
+  font-size: 1.5rem;
+  outline: none;
+}
+
+.game-keys {
+  color: var(--ink-soft);
+}
+
+.game-final {
+  font-family: 'Fredoka Variable', system-ui, sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.game-actions .button-plain {
+  background: var(--teal-pale);
+}
+
+.game-facts h4 {
+  margin: 0 0 0.25rem;
+}
+
+.game-facts ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.game-footer {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+}
+
+/* Bug whack */
+.whack-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(0.4rem, 1.5vw, 0.75rem);
+  width: min(100%, max(20rem, (100dvh - 15.5rem) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  padding: clamp(0.5rem, 2vw, 1rem);
+  border-radius: 0.75rem;
+  background: var(--ink);
+}
+
+.whack-hole {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0.6rem;
+  background: #463c62;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.whack-hole:focus-visible {
+  outline-color: var(--yellow);
+  outline-offset: 1px;
+}
+
+.whack-number {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.6rem;
+  color: #d9d0ee;
+  font-weight: 650;
+}
+
+.whack-visitor {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+  padding: 0.4rem 0.3rem;
+}
+
+.whack-visitor svg {
+  flex: 1;
+  min-height: 0;
+  max-width: 80%;
+}
+
+.whack-name {
+  max-width: 100%;
+  padding: 0.05rem 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--cream);
+  font-size: clamp(0.75rem, 1.6vw, 1rem);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.whack-visitor[data-hit] .whack-name {
+  background: var(--yellow);
+}
+
+.whack-visitor[data-hit][data-kind='feature'] .whack-name {
+  background: #ffd5db;
+}
+
+@media (max-width: 40rem) and (orientation: portrait) {
+  .game-canvas {
+    width: min(100%, max(15rem, (100dvh - 17rem) * 3 / 4));
+  }
+
+  .whack-board {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+  }
+
+  .panel-body:has(.game) {
+    padding: 1rem;
+  }
+
+  .game-card {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whack-visitor {
+    animation: whack-up 0.16s ease-out;
+  }
+
+  .whack-visitor[data-hit] svg {
+    transform: scale(1.12, 0.6);
+    transform-origin: bottom;
+    transition: transform 0.08s;
+  }
+}
+
+@keyframes whack-up {
+  from {
+    transform: translateY(100%);
+  }
+}

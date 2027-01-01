@@ -1,0 +1,243 @@
+.content .contact-note {
+  max-width: 56ch;
+  margin-bottom: 1.5rem;
+  font-size: 1.1875rem;
+}
+
+.contact-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 18.5rem);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* The form is an airmail letter: a striped edge around a sheet of paper. */
+.contact-letter {
+  padding: 0.625rem;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--cherry) 0 1rem,
+    #fff 1rem 1.75rem,
+    var(--teal) 1.75rem 2.75rem,
+    #fff 2.75rem 3.5rem
+  );
+  box-shadow: 0 0.75rem 1.75rem rgb(43 35 64 / 0.16);
+}
+
+.contact-letter .contact-form,
+.contact-letter .message-sent {
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  background: #fffdf7;
+}
+
+.contact-letter-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.contact-letter-top p {
+  color: var(--ink-soft);
+}
+
+.contact-letter-top strong {
+  display: block;
+  color: var(--ink);
+  font-family: 'Fredoka Variable', system-ui, sans-serif;
+  font-size: 1.625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.contact-postage {
+  flex: none;
+  width: 7.5rem;
+  margin: -0.25rem -0.25rem 0 0;
+  overflow: visible;
+}
+
+.contact-topics {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.contact-topics legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.contact-topics div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.contact-topics label {
+  position: relative;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.contact-topics input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contact-topics label:hover {
+  border-color: var(--teal);
+}
+
+.contact-topics label:has(:checked) {
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
+  color: #fff;
+}
+
+.contact-topics label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.contact-letter .contact-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 1.125rem;
+}
+
+/* Ruled like writing paper. The lines scroll with the text. */
+.contact-letter .contact-field textarea {
+  padding-block: 0.5rem;
+  background: repeating-linear-gradient(#fff 0 1.9375rem, var(--line) 1.9375rem 2rem) local 0 0.375rem;
+  line-height: 2rem;
+}
+
+.contact-letter .contact-send {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.8125rem 1.625rem;
+  background: var(--cherry);
+  color: #fff;
+  font-size: 1.125rem;
+}
+
+.contact-letter .contact-send:hover {
+  background: #a81b33;
+}
+
+.contact-send svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.content .section-contact {
+  display: grid;
+  gap: 1rem;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+  border-radius: 1rem;
+  background: var(--card);
+  color: #fff;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.contact-card svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+}
+
+.contact-card strong {
+  display: block;
+  font-family: 'Fredoka Variable', system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.contact-card-detail {
+  font-size: 0.875rem;
+}
+
+.contact-card:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contact-card[data-kind='email'] {
+  --card: #b31d36;
+}
+
+.contact-card[data-kind='linkedin'] {
+  --card: #0a5fb0;
+}
+
+.contact-card[data-kind='github'] {
+  --card: var(--ink);
+}
+
+.contact-copy {
+  margin-top: 0.375rem;
+  padding: 0.375rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@container (max-width: 44rem) {
+  .contact-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content .section-contact {
+    grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  }
+
+  .contact-letter .contact-form,
+  .contact-letter .message-sent {
+    padding: 1.125rem;
+  }
+
+  .contact-postage {
+    width: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-card {
+    transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .contact-card:hover {
+    transform: translateY(-3px) rotate(-1deg);
+  }
+
+  .contact-send svg {
+    transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .contact-send:hover svg {
+    transform: translate(5px, -4px) rotate(-8deg);
+  }
+}

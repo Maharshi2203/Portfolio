@@ -1,0 +1,285 @@
+.qv {
+  --gutter: max(1.25rem, calc((100vw - 68rem) / 2));
+  background: var(--cream);
+  min-height: 100dvh;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.qv-nav ul {
+  margin: 0;
+  list-style: none;
+}
+
+.qv p {
+  margin: 0;
+}
+
+.qv h1,
+.qv h2,
+.qv h3 {
+  margin: 0;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.qv-skip {
+  position: absolute;
+  z-index: 3;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #fff;
+  transform: translateY(-200%);
+}
+
+.qv-skip:focus {
+  transform: none;
+}
+
+/* Hero */
+.qv-hero {
+  position: relative;
+  display: grid;
+  min-height: max(36rem, min(100svh - 4.75rem, 58rem));
+  padding: clamp(2.5rem, 8vh, 5rem) var(--gutter) 0;
+  overflow: hidden;
+  background: linear-gradient(#a9d3d6, #ffdca8);
+  border-bottom: 1.25rem solid #86b957;
+}
+
+.qv-hero-text {
+  position: relative;
+  z-index: 1;
+  justify-self: start;
+  max-width: min(36rem, 100%);
+  padding-bottom: 14rem;
+}
+
+.qv-word,
+.qv-letter {
+  display: inline-block;
+}
+
+.qv-hero h1 {
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+
+.qv-hero-text > p {
+  margin: 0.5rem 0 0;
+  font-size: 1.25rem;
+}
+
+.qv-hero-text > .button {
+  margin: 1.5rem 0.75rem 0 0;
+}
+
+.qv-hero-text > .qv-notice {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 1rem;
+}
+
+.qv-notice p {
+  margin: 0 0 0.75rem;
+}
+
+/* As wide as the page; on narrow screens the left side runs off the edge. */
+.qv-skyline {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: max(100%, 56rem);
+  overflow: visible;
+}
+
+.qv-pause {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.375rem 0.875rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: rgb(255 250 240 / 0.8);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.qv-pause:hover {
+  background: #fff;
+}
+
+/* Navigation */
+.qv-nav {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  background: var(--teal-dark);
+}
+
+.qv-nav ul {
+  display: flex;
+  overflow-x: auto;
+  padding: 0 calc(var(--gutter) - 0.75rem);
+}
+
+.qv-nav a {
+  display: block;
+  padding: 0.75rem;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.qv-nav a[aria-current] {
+  color: var(--yellow);
+}
+
+.qv-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.qv-nav a:focus-visible {
+  outline-color: var(--yellow);
+  outline-offset: -4px;
+}
+
+/* A little train that rides along the bar as the page scrolls. */
+.qv-rail {
+  height: 1.375rem;
+  margin-top: -0.25rem;
+  border-bottom: 3px solid var(--yellow);
+  container-type: inline-size;
+}
+
+.qv-rail-train {
+  display: block;
+  width: 3.875rem;
+  height: 1.125rem;
+  transform: translate(calc(var(--ride, 0) * (100cqw - 3.875rem)), 0.125rem);
+}
+
+/* Sections */
+.qv main {
+  padding: 1rem var(--gutter) 5rem;
+  outline: none;
+  overflow-x: clip;
+}
+
+.qv section {
+  padding-top: 3.5rem;
+  scroll-margin-top: 3rem;
+}
+
+.qv h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+/* Experience: a coaster track that fills in as you read, with a stop for each entry. */
+.qv .section-timeline {
+  position: relative;
+  padding-left: 2.75rem;
+}
+
+.qv .section-timeline::before,
+.qv .section-timeline::after {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  bottom: 0;
+  left: 0.5rem;
+  width: 0.375rem;
+  border-radius: 1rem;
+  background: var(--line);
+}
+
+.qv .section-timeline::after {
+  background: var(--cherry);
+  transform: scaleY(var(--ride, 1));
+  transform-origin: top;
+}
+
+.qv .section-timeline li {
+  position: relative;
+}
+
+.qv .section-timeline li:first-child {
+  border-top: 0;
+}
+
+.qv .section-timeline li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 1.625rem;
+  left: -2.75rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 4px solid var(--cherry);
+  border-radius: 50%;
+  background: var(--yellow);
+}
+
+/* Memories: photos pegged to a line. */
+.qv .section-memories li {
+  position: relative;
+}
+
+.qv .section-memories {
+  column-gap: 0;
+}
+
+.qv .section-memories li::before {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ink-soft);
+}
+
+.qv .section-memories figure {
+  position: relative;
+  margin: 0 0.75rem;
+  padding: 1.25rem 0 0;
+}
+
+.qv .section-memories figure::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: calc(50% - 0.3rem);
+  width: 0.6rem;
+  height: 1.875rem;
+  border-radius: 0.2rem;
+  background: var(--cherry);
+}
+
+@media (max-width: 44rem) {
+  .qv-hero {
+    min-height: 40rem;
+    padding-top: 4rem;
+  }
+
+  /* These would drift behind the name and role. */
+  .qv-balloon[data-left] {
+    display: none;
+  }
+}
+
+@media print {
+  .qv-nav,
+  .qv-skyline,
+  .qv-pause,
+  .qv-hero .button {
+    display: none;
+  }
+}

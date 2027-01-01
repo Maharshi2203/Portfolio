@@ -1,0 +1,289 @@
+/* All of Quick View's movement. Visitors who ask for less motion, and printers, get none of it. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Hero scene */
+  .qv-wheel,
+  .qv-cabin {
+    animation: qv-turn 48s linear infinite;
+  }
+
+  .qv-cabin {
+    animation-direction: reverse;
+  }
+
+  .qv-bulb {
+    animation: qv-twinkle 1.8s ease-in-out infinite;
+  }
+
+  .qv-cloud {
+    animation: qv-drift linear infinite;
+  }
+
+  .qv-balloon {
+    animation: qv-rise linear infinite;
+  }
+
+  .qv-balloon-body {
+    animation: qv-sway 4s ease-in-out infinite alternate;
+  }
+
+  .qv-balloon[data-popped] {
+    pointer-events: none;
+  }
+
+  .qv-balloon[data-popped] .qv-balloon-body {
+    animation: qv-pop 0.18s ease-out forwards;
+  }
+
+  .qv-flag {
+    animation: qv-wave 1.1s ease-in-out infinite alternate;
+  }
+
+  .qv-tree {
+    animation: qv-lean 4.5s ease-in-out infinite alternate;
+  }
+
+  .qv-hero[data-still] .qv-skyline * {
+    animation-play-state: paused;
+  }
+
+  /* Hero text */
+  .qv-letter {
+    animation: qv-hop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+
+  .qv-hero-text > :not(h1) {
+    animation: qv-settle 0.6s ease-out 0.55s backwards;
+  }
+
+  /* Entrances: the starting pose, dropped once useEntrances marks the item as seen. */
+  .qv
+    main
+    :is(
+      h2,
+      .section-bio p,
+      .section-project,
+      .section-skills > div,
+      .section-timeline li,
+      .section-contact li
+    ) {
+    transition:
+      opacity 0.5s ease-out,
+      transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+    transition-delay: calc(var(--order, 0) * 90ms);
+  }
+
+  .qv
+    main
+    :is(
+      h2,
+      .section-bio p,
+      .section-project,
+      .section-skills > div,
+      .section-timeline li,
+      .section-memories li,
+      .section-contact li
+    ):not([data-seen]) {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+
+  /* Projects swing in like a Ferris wheel cabin coming to rest. */
+  .qv .section-project .section-picture {
+    transform-origin: 50% -30%;
+    transition: transform 0.35s ease-out;
+  }
+
+  .qv .section-project[data-seen] .section-picture {
+    animation: qv-cabin-rest 1.6s ease-out calc(var(--order, 0) * 90ms);
+  }
+
+  .qv .section-project:hover .section-picture {
+    transform: rotate(-1.5deg) scale(1.02);
+  }
+
+  /* Skills pop up one by one under a line that draws itself. */
+  .qv .section-skills dt {
+    border-image: linear-gradient(var(--yellow), var(--yellow)) 1;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.8s ease-out 0.2s;
+  }
+
+  .qv .section-skills [data-seen] dt {
+    clip-path: inset(0);
+  }
+
+  .qv .section-skills [data-seen] dd {
+    animation: qv-settle 0.45s ease-out backwards;
+    animation-delay: calc(var(--order, 0) * 90ms + var(--pop, 1) * 80ms);
+  }
+
+  .qv .section-skills dd:nth-of-type(2) {
+    --pop: 2;
+  }
+
+  .qv .section-skills dd:nth-of-type(3) {
+    --pop: 3;
+  }
+
+  .qv .section-skills dd:nth-of-type(4) {
+    --pop: 4;
+  }
+
+  .qv .section-skills dd:nth-of-type(5) {
+    --pop: 5;
+  }
+
+  .qv .section-skills dd:nth-of-type(6) {
+    --pop: 6;
+  }
+
+  .qv .section-skills dd:nth-of-type(7) {
+    --pop: 7;
+  }
+
+  .qv .section-skills dd:nth-of-type(8) {
+    --pop: 8;
+  }
+
+  .qv .section-skills dd:nth-of-type(n + 9) {
+    --pop: 9;
+  }
+
+  /* Memories sway on their line. */
+  .qv .section-memories figure {
+    transform-origin: 50% 0;
+    transition: transform 0.4s ease-out;
+  }
+
+  .qv .section-memories li[data-seen] figure {
+    animation: qv-hang 2.4s ease-out calc(var(--order, 0) * 140ms) backwards;
+  }
+
+  .qv .section-memories li:hover figure {
+    transform: rotate(2deg);
+  }
+
+  .qv .button {
+    transition:
+      transform 0.2s ease-out,
+      background-color 0.2s;
+  }
+
+  .qv .button:hover {
+    transform: translateY(-3px);
+  }
+
+  .qv .button:active {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes qv-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes qv-twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes qv-drift {
+  from {
+    transform: translateX(-200px);
+  }
+  to {
+    transform: translateX(2600px);
+  }
+}
+
+@keyframes qv-rise {
+  from {
+    transform: translateY(440px);
+  }
+  to {
+    transform: translateY(-620px);
+  }
+}
+
+@keyframes qv-sway {
+  from {
+    transform: translateX(-12px) rotate(-5deg);
+  }
+  to {
+    transform: translateX(12px) rotate(5deg);
+  }
+}
+
+@keyframes qv-pop {
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes qv-wave {
+  from {
+    transform: skewY(-9deg) scaleX(1);
+  }
+  to {
+    transform: skewY(11deg) scaleX(0.84);
+  }
+}
+
+@keyframes qv-lean {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes qv-hop {
+  from {
+    opacity: 0;
+    transform: translateY(0.9em) rotate(-12deg);
+  }
+}
+
+@keyframes qv-settle {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+@keyframes qv-cabin-rest {
+  0% {
+    transform: rotate(7deg);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(2deg);
+  }
+  82% {
+    transform: rotate(-0.8deg);
+  }
+}
+
+@keyframes qv-hang {
+  0% {
+    opacity: 0;
+    transform: rotate(-9deg);
+  }
+  25% {
+    opacity: 1;
+    transform: rotate(6deg);
+  }
+  50% {
+    transform: rotate(-3.5deg);
+  }
+  75% {
+    transform: rotate(1.5deg);
+  }
+}

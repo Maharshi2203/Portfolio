@@ -1,0 +1,110 @@
+@import '@fontsource-variable/fredoka';
+@import './park.css';
+
+:root {
+  --cherry: #c8243f;
+  --yellow: #ffc93c;
+  --teal: #128a8c;
+  --teal-dark: #0c5c5e;
+  --teal-pale: #d5eceb;
+  --cream: #fffaf0;
+  --cream-deep: #fff0d2;
+  --ink: #2b2340;
+  --ink-soft: #5d5470;
+  --line: #e4d8c2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--cream-deep);
+  color: var(--ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Fredoka Variable', system-ui, sans-serif;
+  font-weight: 600;
+}
+
+a {
+  color: var(--teal-dark);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #ffd96f;
+}
+
+.button-plain {
+  background: #fff;
+}
+
+.button-plain:hover {
+  background: var(--cream-deep);
+}
+
+.link-button {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
